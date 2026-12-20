@@ -2,7 +2,7 @@
 id: ST-004
 type: story
 title: Run integration tests against real dependencies
-status: backlog
+status: review
 parent: FT-002
 project: ingest
 points: 3
@@ -16,6 +16,16 @@ As a developer, I want tests that start PostgreSQL, Kafka and object storage the
 
 ## Acceptance criteria
 
-- [ ] One test writes and reads through each dependency
-- [ ] The image versions match `infra/local/compose.yaml`
-- [ ] Tests do not depend on containers that are already running
+- [x] One test writes and reads through each dependency
+- [x] The image versions match `infra/local/compose.yaml`
+- [x] Tests do not depend on containers that are already running
+
+## Notes
+
+Checked on 2026-12-20 on macOS with Colima:
+
+- `PostgresIT`, `KafkaIT` and `ObjectStorageIT` each write and read back. The report shows 8 integration tests, none skipped.
+- The containers take their images from `compose.yaml`. With the PostgreSQL tag changed to `18.6`, Gradle ran the tests again and started `postgres:18.6`. The tag was then put back.
+- `./gradlew build` passed with the Compose stack stopped, and the integration tests passed with it running. No test container was left behind.
+
+Waiting for CI on the pull request before it moves to `done`.

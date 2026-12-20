@@ -17,6 +17,7 @@ Open archived sessions only when a current handover points to one. Never load a 
 | Task | Command |
 |---|---|
 | Build and test the services | `./gradlew build` |
+| Run integration tests (needs Docker) | `./gradlew :services:ingest-service:integrationTest` |
 | Run one service | `./gradlew :services:ingest-service:bootRun` |
 | Start local infrastructure | `docker compose -f infra/local/compose.yaml up -d --wait` |
 | Check handovers, backlog and links | `node tools/check.mjs` |

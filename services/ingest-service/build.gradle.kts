@@ -25,6 +25,49 @@ dependencies {
     testRuntimeOnly(libs.junit.platform.launcher)
 }
 
+// Fast tests stay in `test`. Tests that start containers live in src/integrationTest,
+// so they can be run on their own and need Docker only there.
+testing {
+    suites {
+        register<JvmTestSuite>("integrationTest") {
+            dependencies {
+                implementation(project())
+                implementation(platform(SpringBootPlugin.BOM_COORDINATES))
+                implementation(platform(libs.aws.sdk.bom))
+                implementation(libs.kotlin.test.junit5)
+                implementation(libs.testcontainers.postgresql)
+                implementation(libs.testcontainers.kafka)
+                implementation(libs.postgresql)
+                implementation(libs.kafka.clients)
+                implementation(libs.aws.sdk.s3)
+                implementation(libs.snakeyaml)
+                runtimeOnly(libs.junit.platform.launcher)
+            }
+            targets.configureEach {
+                testTask.configure {
+                    // The containers are built from infra/local, so that folder is an input:
+                    // changing an image tag there makes Gradle run these tests again.
+                    jvmArgumentProviders += InfraLocalDir(rootProject.file("infra/local"))
+                    shouldRunAfter(tasks.test)
+                }
+            }
+        }
+    }
+}
+
+tasks.check {
+    dependsOn(testing.suites.named("integrationTest"))
+}
+
 tasks.withType<Test>().configureEach {
     useJUnitPlatform()
+}
+
+/** Passes the local infrastructure folder to the tests and tracks its files as a task input. */
+class InfraLocalDir(
+    @get:InputDirectory
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    val dir: File,
+) : CommandLineArgumentProvider {
+    override fun asArguments() = listOf("-Dinfra.local.dir=${dir.absolutePath}")
 }
