@@ -2,7 +2,7 @@
 id: ST-004
 type: story
 title: Run integration tests against real dependencies
-status: review
+status: done
 parent: FT-002
 project: ingest
 points: 3
@@ -28,4 +28,4 @@ Checked on 2026-12-20 on macOS with Colima:
 - The containers take their images from `compose.yaml`. With the PostgreSQL tag changed to `18.6`, Gradle ran the tests again and started `postgres:18.6`. The tag was then put back.
 - `./gradlew build` passed with the Compose stack stopped, and the integration tests passed with it running. No test container was left behind.
 
-Waiting for CI on the pull request before it moves to `done`.
+On [pull request #2](https://github.com/devpro1981/music-streaming-mse-sys/pull/2), both CI jobs passed and the `jvm` job ran `integrationTest`.

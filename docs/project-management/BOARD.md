@@ -4,9 +4,7 @@
 
 ## Now
 
-| Story | Title | Feature | Project | Points | Status |
-|---|---|---|---|---|---|
-| [ST-004](stories/ST-004-run-integration-tests-against-real-dependencies.md) | Run integration tests against real dependencies | FT-002 | ingest | 3 | review |
+None.
 
 ## Ready
 
@@ -23,7 +21,7 @@ None.
 
 | Epic | Title | PI | Points done | Status |
 |---|---|---|---|---|
-| [EP-001](epics/EP-001-engineering-foundation.md) | Engineering foundation | PI-1 | 5/19 | in-progress |
+| [EP-001](epics/EP-001-engineering-foundation.md) | Engineering foundation | PI-1 | 8/19 | in-progress |
 | [EP-002](epics/EP-002-first-playable-slice.md) | First playable slice | PI-1 | 0/98 | backlog |
 | [EP-003](epics/EP-003-operate-for-real-users.md) | Operate for real users | PI-2 | not split yet | backlog |
 | [EP-004](epics/EP-004-perform-at-fifty-thousand-listeners.md) | Perform at fifty thousand listeners | PI-3 | not split yet | backlog |
@@ -34,7 +32,7 @@ None.
 | Feature | Title | Epic | PI | WSJF | Points done | Status |
 |---|---|---|---|---|---|---|
 | [FT-001](features/FT-001-monorepo-and-working-agreement.md) | Monorepo and working agreement | EP-001 | PI-1 | 11.3 | 5/11 | in-progress |
-| [FT-002](features/FT-002-local-platform-and-tracing.md) | Local platform and tracing | EP-001 | PI-1 | 5.2 | 0/8 | backlog |
+| [FT-002](features/FT-002-local-platform-and-tracing.md) | Local platform and tracing | EP-001 | PI-1 | 5.2 | 3/8 | backlog |
 | [FT-003](features/FT-003-audio-ingest.md) | Audio ingest | EP-002 | PI-1 | 4.9 | 0/24 | backlog |
 | [FT-004](features/FT-004-track-catalog.md) | Track catalog | EP-002 | PI-1 | 5.8 | 0/14 | backlog |
 | [FT-005](features/FT-005-identity-and-gateway.md) | Identity and gateway | EP-002 | PI-1 | 3.6 | 0/16 | backlog |
@@ -92,4 +90,5 @@ None.
 |---|---|---|
 | [ST-001](stories/ST-001-verify-the-foundation-on-a-development-machine.md) | Verify the foundation on a development machine | workspace |
 | [ST-002](stories/ST-002-publish-to-github-with-passing-ci.md) | Publish to GitHub with passing CI | workspace |
+| [ST-004](stories/ST-004-run-integration-tests-against-real-dependencies.md) | Run integration tests against real dependencies | ingest |
 | [DF-001](defects/DF-001-jvm-build-and-local-containers-have-never-been-run.md) | JVM build and local containers have never been run | workspace |

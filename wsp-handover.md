@@ -13,11 +13,11 @@
 
 ## Current state
 
-PI-1, step 1 of 7. ST-001 and ST-002 are closed. ST-004 is in review on `feature/implement-p2`: the work is committed but not pushed, and CI has not run.
+PI-1, step 1 of 7. ST-001, ST-002 and ST-004 are closed. [Pull request #2](https://github.com/devpro1981/music-streaming-mse-sys/pull/2) from `feature/implement-p2` passes CI and is waiting for the developer to merge it.
 
 ## Next up
 
-1. Push `feature/implement-p2`, check that both CI jobs pass with the integration tests, then move [ST-004](docs/project-management/stories/ST-004-run-integration-tests-against-real-dependencies.md) to `done` and merge.
+1. The developer merges pull request #2 into `main`.
 2. [ST-006](docs/project-management/stories/ST-006-upload-an-original-audio-file.md): the first real Ingest endpoint.
 3. [ST-029](docs/project-management/stories/ST-029-protect-main-and-scan-for-secrets.md): protect `main` and turn on secret scanning, when the developer chooses.
 
@@ -35,8 +35,8 @@ Newest first, last 5 only.
 - **Work items:** ST-002, ST-004, ST-029
 - **Projects:** [ingest](services/ingest-service/ingest-handover.md#s0003)
 - **Outcome:** ST-002 is closed, and branch protection and secret scanning moved to ST-029. ST-004 is in review: ingest has an `integrationTest` suite that starts PostgreSQL, Kafka and SeaweedFS from the images pinned in `compose.yaml`.
-- **Verified:** `./gradlew build` passed on macOS with Colima, both with the Compose stack stopped and with it running. `node tools/check.mjs` and the tool tests pass. CI has not run on this branch yet.
-- **Next:** Push `feature/implement-p2` and get CI passing to close ST-004, then ST-006.
+- **Verified:** `./gradlew build` passed on macOS with Colima, both with the Compose stack stopped and with it running. `node tools/check.mjs` and the tool tests pass. Both CI jobs passed on pull request #2, including the integration tests.
+- **Next:** Merge pull request #2, then ST-006.
 
 <a id="s0002"></a>
 ### S0002 · 2026-12-20 · Foundation verified on macOS
