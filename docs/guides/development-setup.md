@@ -41,6 +41,25 @@ Git records that `gradlew` is executable. If it was ever added from Windows with
 
 Open the repository root, not a single service, and choose the Gradle project if asked. Every service listed in `settings.gradle.kts` is imported. In the Gradle settings, keep the distribution on the wrapper and use JDK 25 as the Gradle JVM. No IDE files are committed.
 
+## Integration tests
+
+Tests under `src/integrationTest` start their own PostgreSQL, Kafka and SeaweedFS with Testcontainers. Their images and settings are read from `infra/local/compose.yaml`, so they need Docker but not the Compose stack. They use random ports and can run while the stack is up. `./gradlew build` runs them, and so does CI.
+
+```bash
+./gradlew :services:ingest-service:integrationTest
+```
+
+With Colima, Testcontainers does not find Docker by itself. Add this to your shell profile:
+
+```bash
+export DOCKER_HOST="unix://$HOME/.colima/default/docker.sock"
+export TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE=/var/run/docker.sock
+```
+
+A `docker.host` line in `~/.testcontainers.properties` that points at another runtime, such as Docker Desktop, makes the tests try that runtime instead. Remove the line or correct it.
+
+Give the Colima VM at least 4 GiB, for example with `colima start --memory 4`. With the default 2 GiB, Kubernetes enabled and the Compose stack up, running the tests got the Compose Kafka container killed for lack of memory.
+
 ## Local infrastructure
 
 Addresses, logins and reset commands are in [infra](../../infra/README.md).

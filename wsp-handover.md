@@ -13,12 +13,13 @@
 
 ## Current state
 
-PI-1, step 1 of 7. The layout, documentation, backlog and tools are in place. The build and the local stack work on macOS. ST-001 and DF-001 are closed.
+PI-1, step 1 of 7. ST-001, ST-002 and ST-004 are closed. [Pull request #2](https://github.com/devpro1981/music-streaming-mse-sys/pull/2) from `feature/implement-p2` passes CI and is waiting for the developer to merge it.
 
 ## Next up
 
-1. [ST-002](docs/project-management/stories/ST-002-publish-to-github-with-passing-ci.md): push `feature/init-implement`, get CI passing and merge it into `main`.
-2. [ST-004](docs/project-management/stories/ST-004-run-integration-tests-against-real-dependencies.md), then [ST-006](docs/project-management/stories/ST-006-upload-an-original-audio-file.md): begin Ingest.
+1. The developer merges pull request #2 into `main`.
+2. [ST-006](docs/project-management/stories/ST-006-upload-an-original-audio-file.md): the first real Ingest endpoint.
+3. [ST-029](docs/project-management/stories/ST-029-protect-main-and-scan-for-secrets.md): protect `main` and turn on secret scanning, when the developer chooses.
 
 ## Blockers
 
@@ -27,6 +28,15 @@ None.
 ## Sessions
 
 Newest first, last 5 only.
+
+<a id="s0003"></a>
+### S0003 · 2026-12-20 · Integration tests with real dependencies
+
+- **Work items:** ST-002, ST-004, ST-029
+- **Projects:** [ingest](services/ingest-service/ingest-handover.md#s0003)
+- **Outcome:** ST-002 is closed, and branch protection and secret scanning moved to ST-029. ST-004 is in review: ingest has an `integrationTest` suite that starts PostgreSQL, Kafka and SeaweedFS from the images pinned in `compose.yaml`.
+- **Verified:** `./gradlew build` passed on macOS with Colima, both with the Compose stack stopped and with it running. `node tools/check.mjs` and the tool tests pass. Both CI jobs passed on pull request #2, including the integration tests.
+- **Next:** Merge pull request #2, then ST-006.
 
 <a id="s0002"></a>
 ### S0002 · 2026-12-20 · Foundation verified on macOS

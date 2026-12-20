@@ -20,7 +20,7 @@ Real PostgreSQL, Kafka and object storage in tests, plus traces, expose integrat
 
 ## Acceptance criteria
 
-- [ ] Integration tests start their own dependencies
+- [x] Integration tests start their own dependencies
 - [ ] A trace crosses an HTTP call and a Kafka message
 
 ## Out of scope

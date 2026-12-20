@@ -3,6 +3,7 @@
 [versions]
 kotlin = "2.4.21"        # keep equal to the version Spring Boot 4.2.x manages
 spring-boot = "4.2.1"
+aws-sdk = "2.61.4"        # not managed by Spring Boot; its own BOM pins the modules
 
 [libraries]
 spring-boot-starter-webmvc = { module = "org.springframework.boot:spring-boot-starter-webmvc" }
@@ -12,6 +13,15 @@ jackson-module-kotlin = { module = "tools.jackson.module:jackson-module-kotlin" 
 kotlin-reflect = { module = "org.jetbrains.kotlin:kotlin-reflect" }
 kotlin-test-junit5 = { module = "org.jetbrains.kotlin:kotlin-test-junit5" }
 junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }
+
+# Integration tests (ST-004). Test scope only until a story needs them in production code.
+testcontainers-postgresql = { module = "org.testcontainers:testcontainers-postgresql" }
+testcontainers-kafka = { module = "org.testcontainers:testcontainers-kafka" }
+postgresql = { module = "org.postgresql:postgresql" }
+kafka-clients = { module = "org.apache.kafka:kafka-clients" }
+snakeyaml = { module = "org.yaml:snakeyaml" }
+aws-sdk-bom = { module = "software.amazon.awssdk:bom", version.ref = "aws-sdk" }
+aws-sdk-s3 = { module = "software.amazon.awssdk:s3" }
 
 [plugins]
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
