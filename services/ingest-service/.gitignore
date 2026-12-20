@@ -1,0 +1,19 @@
+# Kotlin / Spring Boot
+build/
+out/
+bin/
+.gradle/
+.kotlin/
+*.log
+
+# Local Spring overrides
+src/main/resources/application-local.yml
+
+# Transcoding scratch space and generated audio
+/work/
+/tmp/
+*.m3u8
+*.m4s
+*.ts
+# Small test fixtures are allowed
+!src/test/resources/**

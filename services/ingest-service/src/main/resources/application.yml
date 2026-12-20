@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: ingest-service
+  threads:
+    virtual:
+      enabled: true
+
+server:
+  port: 8081
+  # No authentication until ST-018, so listen on this machine only.
+  address: 127.0.0.1
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

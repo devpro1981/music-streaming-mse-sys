@@ -1,0 +1,10 @@
+# Kotlin / Spring Boot
+build/
+out/
+bin/
+.gradle/
+.kotlin/
+*.log
+
+# Local Spring overrides
+src/main/resources/application-local.yml
