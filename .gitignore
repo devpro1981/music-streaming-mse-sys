@@ -1,0 +1,92 @@
+# ---------------------------------------------------------------
+# Workspace-wide ignores. Stack-specific rules live in the
+# .gitignore of each project (services/*, apps/*, infra).
+# ---------------------------------------------------------------
+
+# --- macOS ---
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon[
+]
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+*.icloud
+__MACOSX/
+
+# --- Windows ---
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+[Dd]esktop.ini
+$RECYCLE.BIN/
+System Volume Information/
+*.lnk
+*.stackdump
+~$*
+
+# --- IntelliJ IDEA ---
+# Everything comes from the Gradle import, so no IDE files are committed.
+# To share a run configuration, choose "Store as project file" in the .run folder.
+.idea/
+.idea_modules/
+*.iml
+*.ipr
+*.iws
+out/
+atlassian-ide-plugin.xml
+http-client.private.env.json
+
+# --- Other editors ---
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp
+*.swo
+*~
+
+# --- Claude Code: shared config is committed, personal config is not ---
+.claude/settings.local.json
+.claude/worktrees/
+CLAUDE.local.md
+
+# --- Secrets and local settings ---
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.jks
+*.keystore
+
+# --- Gradle, Kotlin, JVM ---
+.gradle/
+.kotlin/
+build/
+*.class
+hs_err_pid*
+replay_pid*
+*.hprof
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+
+# --- Node ---
+node_modules/
+npm-debug.log*
+
+# --- Local scratch: test audio and notes that must not be committed ---
+/local/
+*.log
+*.tmp

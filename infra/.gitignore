@@ -1,0 +1,20 @@
+# Local overrides
+compose.override.yaml
+compose.override.yml
+
+# Terraform / OpenTofu (Stage 2)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+*.tfvars
+!*.tfvars.example
+
+# Kubernetes and Helm (Stage 2)
+kubeconfig*
+charts/*.tgz
+
+# Certificates generated for local use
+certs/
